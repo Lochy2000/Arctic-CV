@@ -1,3 +1,6 @@
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/c0c319c5-5ecd-4a26-9013-af1d24fe893d" />
+
+
 # Arctic AI CV Project
 
 An AI-powered CV optimization and generation tool that uses OpenRouter API for intelligent CV parsing and tailoring.
