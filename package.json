@@ -1,0 +1,21 @@
+{
+  "name": "arctic-cv",
+  "version": "1.0.0",
+  "description": "AI-powered CV optimization and generation tool",
+  "main": "main.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cv",
+    "resume",
+    "ai",
+    "career"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "html2pdf.js": "^0.10.1"
+  }
+}

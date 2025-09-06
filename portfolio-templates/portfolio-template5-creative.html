@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Creative Portfolio CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --dark: #2a2a2a;
+            --light: #f7f7f7;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+        }
+        
+        /* Creative Header */
+        .header {
+            position: relative;
+            min-height: 400px;
+            background: var(--gradient);
+            color: white;
+            overflow: hidden;
+        }
+        
+        .header-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(70px); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            min-height: 400px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        
+        .profile-image-container {
+            width: 200px;
+            height: 200px;
+            margin-right: 50px;
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: white;
+            border: 5px solid white;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .profile-image-bg {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.05); opacity: 0.5; }
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tagline {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .header-badges {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+        
+        .badge:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Contact Bar */
+        .contact-bar {
+            background: var(--dark);
+            color: white;
+            padding: 20px 0;
+        }
+        
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item:hover {
+            color: var(--accent);
+        }
+        
+        .contact-icon {
+            font-size: 20px;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-content: start;
+        }
+        
+        .skill-bubble {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.2s);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Timeline Experience */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 52%;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 52%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .timeline-company {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        /* Portfolio Gallery */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            background: var(--gradient);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-content {
+            padding: 20px;
+            background: white;
+        }
+        
+        .portfolio-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .portfolio-category {
+            color: var(--primary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-description {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .portfolio-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .portfolio-tag {
+            background: var(--light);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #555;
+        }
+        
+        /* Education Cards */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .education-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .education-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .education-degree {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .education-school {
+            color: var(--primary);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .education-date {
+            color: #999;
+            font-size: 13px;
+        }
+        
+        /* Awards Section */
+        .awards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .award-badge {
+            background: white;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .award-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+            transform: rotate(45deg);
+        }
+        
+        .award-badge:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+        
+        .award-badge:hover::before {
+            opacity: 0.1;
+        }
+        
+        .award-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .award-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .award-year {
+            font-size: 12px;
+            color: #777;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+        }
+        
+        .footer-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .footer-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .header-pattern {
+                display: none;
+            }
+            
+            .timeline::before {
+                background: #ddd;
+            }
+            
+            @page {
+                margin: 1cm;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-image-container {
+                margin-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .name {
+                font-size: 36px;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Creative Header -->
+    <header class="header">
+        <div class="header-pattern"></div>
+        <div class="header-content">
+            <div class="profile-image-container">
+                <div class="profile-image-bg"></div>
+                <div class="profile-image">
+                    <!-- Profile image placeholder -->
+                </div>
+            </div>
+            <div class="header-text">
+                <h1 class="name">[Your Name]</h1>
+                <p class="tagline">[Creative Professional | Designer | Developer]</p>
+                <div class="header-badges">
+                    <span class="badge">🎨 [10+ Years Experience]</span>
+                    <span class="badge">🏆 [Award Winner]</span>
+                    <span class="badge">🚀 [100+ Projects]</span>
+                    <span class="badge">🌍 [Remote Available]</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Contact Bar -->
+    <div class="contact-bar">
+        <div class="contact-container">
+            <a href="mailto:[email@example.com]" class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <span>[email@example.com]</span>
+            </a>
+            <a href="tel:[phone]" class="contact-item">
+                <span class="contact-icon">📱</span>
+                <span>[+1 234-567-8900]</span>
+            </a>
+            <a href="#" class="contact-item">
+                <span class="contact-icon">🌐</span>
+                <span>[portfolio.com]</span>
+            </a>
+            <a href="#" class="contact-item">
+                <span class="contact-icon">💼</span>
+                <span>[LinkedIn]</span>
+            </a>
+            <a href="#" class="contact-item">
+                <span class="contact-icon">🎨</span>
+                <span>[Behance/Dribbble]</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- About Section -->
+        <section class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>[Write a compelling story about your creative journey, your passion for your work, and what drives you. This is your opportunity to connect with potential employers or clients on a personal level. Share your creative philosophy, your approach to problem-solving, and what makes you unique in your field.]</p>
+                    <p>[Continue with your professional background, highlighting key moments that shaped your career and creative perspective.]</p>
+                </div>
+                <div class="skills-cloud">
+                    <span class="skill-bubble" style="--i: 1">[Skill 1]</span>
+                    <span class="skill-bubble" style="--i: 2">[Skill 2]</span>
+                    <span class="skill-bubble" style="--i: 3">[Skill 3]</span>
+                    <span class="skill-bubble" style="--i: 4">[Skill 4]</span>
+                    <span class="skill-bubble" style="--i: 5">[Skill 5]</span>
+                    <span class="skill-bubble" style="--i: 6">[Skill 6]</span>
+                    <span class="skill-bubble" style="--i: 7">[Skill 7]</span>
+                    <span class="skill-bubble" style="--i: 8">[Skill 8]</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experience Timeline -->
+        <section class="section">
+            <h2 class="section-title">Experience Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">[2020 - Present]</div>
+                        <div class="timeline-title">[Senior Creative Director]</div>
+                        <div class="timeline-company">[Company Name]</div>
+                        <div class="timeline-description">
+                            [Led creative initiatives, managed team of designers, and delivered innovative solutions for high-profile clients]
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">[2017 - 2020]</div>
+                        <div class="timeline-title">[Lead Designer]</div>
+                        <div class="timeline-company">[Agency Name]</div>
+                        <div class="timeline-description">
+                            [Designed brand identities, developed creative campaigns, and mentored junior designers]
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">[2015 - 2017]</div>
+                        <div class="timeline-title">[Freelance Creative]</div>
+                        <div class="timeline-company">[Self-Employed]</div>
+                        <div class="timeline-description">
+                            [Built client base, delivered diverse projects, and established personal brand in creative industry]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Portfolio Section -->
+        <section class="section">
+            <h2 class="section-title">Featured Works</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        📱
+                        <div class="portfolio-overlay"></div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Mobile App Design</div>
+                        <h3 class="portfolio-title">[Project Name]</h3>
+                        <p class="portfolio-description">[Brief description of the project and your role]</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">UI/UX</span>
+                            <span class="portfolio-tag">Figma</span>
+                            <span class="portfolio-tag">Prototyping</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        🎨
+                        <div class="portfolio-overlay"></div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Brand Identity</div>
+                        <h3 class="portfolio-title">[Project Name]</h3>
+                        <p class="portfolio-description">[Brief description of the project and your role]</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Branding</span>
+                            <span class="portfolio-tag">Logo Design</span>
+                            <span class="portfolio-tag">Style Guide</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        🌐
+                        <div class="portfolio-overlay"></div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Web Design</div>
+                        <h3 class="portfolio-title">[Project Name]</h3>
+                        <p class="portfolio-description">[Brief description of the project and your role]</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Responsive</span>
+                            <span class="portfolio-tag">HTML/CSS</span>
+                            <span class="portfolio-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        📸
+                        <div class="portfolio-overlay"></div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Photography</div>
+                        <h3 class="portfolio-title">[Project Name]</h3>
+                        <p class="portfolio-description">[Brief description of the project and your role]</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Product</span>
+                            <span class="portfolio-tag">Editorial</span>
+                            <span class="portfolio-tag">Retouching</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        🎬
+                        <div class="portfolio-overlay"></div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Motion Design</div>
+                        <h3 class="portfolio-title">[Project Name]</h3>
+                        <p class="portfolio-description">[Brief description of the project and your role]</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">After Effects</span>
+                            <span class="portfolio-tag">Animation</span>
+                            <span class="portfolio-tag">Video</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        ✏️
+                        <div class="portfolio-overlay"></div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Illustration</div>
+                        <h3 class="portfolio-title">[Project Name]</h3>
+                        <p class="portfolio-description">[Brief description of the project and your role]</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Digital Art</span>
+                            <span class="portfolio-tag">Character Design</span>
+                            <span class="portfolio-tag">Concept Art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3 class="education-degree">[Degree Name]</h3>
+                    <p class="education-school">[University Name]</p>
+                    <p class="education-date">[Start Year - End Year]</p>
+                </div>
+                <div class="education-card">
+                    <h3 class="education-degree">[Certification/Course]</h3>
+                    <p class="education-school">[Institution]</p>
+                    <p class="education-date">[Year]</p>
+                </div>
+                <div class="education-card">
+                    <h3 class="education-degree">[Workshop/Training]</h3>
+                    <p class="education-school">[Organization]</p>
+                    <p class="education-date">[Year]</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Awards Section -->
+        <section class="section">
+            <h2 class="section-title">Awards & Recognition</h2>
+            <div class="awards-container">
+                <div class="award-badge">
+                    <div class="award-icon">🏆</div>
+                    <div class="award-title">[Award Name]</div>
+                    <div class="award-year">[Year]</div>
+                </div>
+                <div class="award-badge">
+                    <div class="award-icon">⭐</div>
+                    <div class="award-title">[Recognition]</div>
+                    <div class="award-year">[Year]</div>
+                </div>
+                <div class="award-badge">
+                    <div class="award-icon">🎖️</div>
+                    <div class="award-title">[Honor]</div>
+                    <div class="award-year">[Year]</div>
+                </div>
+                <div class="award-badge">
+                    <div class="award-icon">🏅</div>
+                    <div class="award-title">[Achievement]</div>
+                    <div class="award-year">[Year]</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">Let's Create Something Amazing Together</div>
+        <div class="footer-subtitle">[Your Name] © [Year]</div>
+    </footer>
+</body>
+</html>

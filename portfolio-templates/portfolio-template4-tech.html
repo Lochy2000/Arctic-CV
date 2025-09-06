@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Tech Professional</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --dark: #0a0e27;
+            --dark-secondary: #1a1f3a;
+            --text-light: #a8b2d1;
+            --text-white: #e6f1ff;
+            --success: #22c55e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-secondary) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header with Terminal Style */
+        .header {
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            opacity: 0.1;
+        }
+        
+        .terminal-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .name {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .title {
+            font-size: 24px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item:hover {
+            color: var(--primary);
+        }
+        
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--dark-secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background: var(--dark);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title::before {
+            content: '>';
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Tech Stack with Progress Bars */
+        .skill-item {
+            margin-bottom: 12px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .skill-name {
+            font-size: 13px;
+            color: var(--text-light);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .skill-level {
+            font-size: 12px;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .skill-bar {
+            height: 6px;
+            background: var(--dark-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+        
+        /* GitHub Stats Style */
+        .github-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .github-stat {
+            background: var(--dark-secondary);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .github-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .github-stat-label {
+            font-size: 10px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        
+        .timeline-content {
+            background: rgba(26, 31, 58, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .timeline-date {
+            font-size: 12px;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-company {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-description {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .tech-tag {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .project-card {
+            background: rgba(26, 31, 58, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .project-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+        
+        .project-status {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .status-completed {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .project-description {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .stack-item {
+            background: var(--dark);
+            color: var(--text-light);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            transition: color 0.3s;
+        }
+        
+        .project-link:hover {
+            color: var(--accent);
+        }
+        
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .achievement-item {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(131, 56, 236, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .achievement-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+        
+        .achievement-desc {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .card, .project-card, .timeline-content {
+                border: 1px solid #ddd;
+                background: white;
+            }
+            
+            .name, .contact-item, .project-link {
+                -webkit-text-fill-color: initial;
+                color: black !important;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .name {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="terminal-header">$ whoami</div>
+            <h1 class="name">[Your Name]</h1>
+            <div class="title">[Senior Software Engineer / Full Stack Developer]</div>
+            <div class="contact-bar">
+                <a href="mailto:[email@example.com]" class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>[email@example.com]</span>
+                </a>
+                <a href="tel:[+1234567890]" class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span>[+1 234-567-8900]</span>
+                </a>
+                <a href="#" class="contact-item">
+                    <span class="contact-icon">🌐</span>
+                    <span>[yourwebsite.com]</span>
+                </a>
+                <a href="#" class="contact-item">
+                    <span class="contact-icon">💻</span>
+                    <span>[github.com/yourusername]</span>
+                </a>
+                <a href="#" class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    <span>[linkedin.com/in/yourprofile]</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">[8+]</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">[50+]</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">[15+]</div>
+                <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">[1000+]</div>
+                <div class="stat-label">GitHub Commits</div>
+            </div>
+        </div>
+        
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Tech Stack -->
+                <div class="card">
+                    <h2 class="card-title">Tech Stack</h2>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript/TypeScript</span>
+                            <span class="skill-level">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">React/Next.js</span>
+                            <span class="skill-level">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Node.js/Express</span>
+                            <span class="skill-level">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python/Django</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">AWS/Cloud Services</span>
+                            <span class="skill-level">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Docker/Kubernetes</span>
+                            <span class="skill-level">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- GitHub Stats -->
+                <div class="card">
+                    <h2 class="card-title">GitHub Activity</h2>
+                    <div class="github-stats">
+                        <div class="github-stat">
+                            <div class="github-stat-value">[523]</div>
+                            <div class="github-stat-label">Contributions</div>
+                        </div>
+                        <div class="github-stat">
+                            <div class="github-stat-value">[42]</div>
+                            <div class="github-stat-label">Repositories</div>
+                        </div>
+                        <div class="github-stat">
+                            <div class="github-stat-value">[156]</div>
+                            <div class="github-stat-label">Pull Requests</div>
+                        </div>
+                        <div class="github-stat">
+                            <div class="github-stat-value">[89]</div>
+                            <div class="github-stat-label">Issues Closed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Achievements -->
+                <div class="card">
+                    <h2 class="card-title">Achievements</h2>
+                    <div class="achievements-grid">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-title">[Award Name]</div>
+                            <div class="achievement-desc">[Year]</div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🎯</div>
+                            <div class="achievement-title">[Certification]</div>
+                            <div class="achievement-desc">[Provider]</div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">⭐</div>
+                            <div class="achievement-title">[Recognition]</div>
+                            <div class="achievement-desc">[Company]</div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🚀</div>
+                            <div class="achievement-title">[Milestone]</div>
+                            <div class="achievement-desc">[Description]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Experience Timeline -->
+                <div class="card">
+                    <h2 class="card-title">Experience Timeline</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">[2022 - Present]</div>
+                                <div class="timeline-title">[Senior Software Engineer]</div>
+                                <div class="timeline-company">[Tech Company Name]</div>
+                                <div class="timeline-description">
+                                    [Lead development of microservices architecture, mentor junior developers, and drive technical decisions for scalable solutions]
+                                </div>
+                                <div class="timeline-tech">
+                                    <span class="tech-tag">React</span>
+                                    <span class="tech-tag">Node.js</span>
+                                    <span class="tech-tag">AWS</span>
+                                    <span class="tech-tag">MongoDB</span>
+                                    <span class="tech-tag">Docker</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">[2019 - 2022]</div>
+                                <div class="timeline-title">[Full Stack Developer]</div>
+                                <div class="timeline-company">[Previous Company]</div>
+                                <div class="timeline-description">
+                                    [Developed and maintained web applications, implemented CI/CD pipelines, and optimized database performance]
+                                </div>
+                                <div class="timeline-tech">
+                                    <span class="tech-tag">Vue.js</span>
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">PostgreSQL</span>
+                                    <span class="tech-tag">Redis</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">[2017 - 2019]</div>
+                                <div class="timeline-title">[Junior Developer]</div>
+                                <div class="timeline-company">[Startup Name]</div>
+                                <div class="timeline-description">
+                                    [Built responsive web interfaces, collaborated with design team, and contributed to API development]
+                                </div>
+                                <div class="timeline-tech">
+                                    <span class="tech-tag">HTML/CSS</span>
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">PHP</span>
+                                    <span class="tech-tag">MySQL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Projects Showcase -->
+                <div class="card">
+                    <h2 class="card-title">Featured Projects</h2>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <span class="project-name">[Project Name]</span>
+                                <span class="project-status status-active">Active</span>
+                            </div>
+                            <div class="project-description">
+                                [Brief description of the project and its impact or purpose]
+                            </div>
+                            <div class="project-stack">
+                                <span class="stack-item">React</span>
+                                <span class="stack-item">TypeScript</span>
+                                <span class="stack-item">GraphQL</span>
+                                <span class="stack-item">AWS</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">→ GitHub</a>
+                                <a href="#" class="project-link">→ Live Demo</a>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <span class="project-name">[Project Name]</span>
+                                <span class="project-status status-completed">Completed</span>
+                            </div>
+                            <div class="project-description">
+                                [Brief description of the project and its impact or purpose]
+                            </div>
+                            <div class="project-stack">
+                                <span class="stack-item">Vue.js</span>
+                                <span class="stack-item">Node.js</span>
+                                <span class="stack-item">MongoDB</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">→ GitHub</a>
+                                <a href="#" class="project-link">→ Case Study</a>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <span class="project-name">[Project Name]</span>
+                                <span class="project-status status-active">Active</span>
+                            </div>
+                            <div class="project-description">
+                                [Brief description of the project and its impact or purpose]
+                            </div>
+                            <div class="project-stack">
+                                <span class="stack-item">Python</span>
+                                <span class="stack-item">Django</span>
+                                <span class="stack-item">PostgreSQL</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">→ GitHub</a>
+                                <a href="#" class="project-link">→ Documentation</a>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <span class="project-name">[Project Name]</span>
+                                <span class="project-status status-completed">Completed</span>
+                            </div>
+                            <div class="project-description">
+                                [Brief description of the project and its impact or purpose]
+                            </div>
+                            <div class="project-stack">
+                                <span class="stack-item">Flutter</span>
+                                <span class="stack-item">Firebase</span>
+                                <span class="stack-item">Dart</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">→ GitHub</a>
+                                <a href="#" class="project-link">→ App Store</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

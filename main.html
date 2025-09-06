@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV ArcticBot</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Aurora canvas (kept intact) -->
+  <canvas id="aurora"></canvas>
+
+  <!-- third-party parsers (kept) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  </script>
+  <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+
+  <div class="hero">
+    <header class="hero-head">
+      <h1>CV ArcticBot</h1>
+      <p class="sub">Upload a CV (or paste text), then ask for tailoring or feedback. Calm UI, sharp results.</p>
+    </header>
+
+    <!-- Chat card -->
+    <section class="chat-card">
+      <div id="chat-messages" class="messages" aria-live="polite">
+        <div id="typing-indicator" class="typing hidden">ArcticBot is typing…</div>
+      </div>
+
+      <div class="actions">
+        <button class="pill" id="quick-analyze" type="button">Analyze CV</button>
+        <button class="pill" id="quick-tailor" type="button">Tailor for Job</button>
+        <button class="pill" id="quick-feedback" type="button">Quick Feedback</button>
+      </div>
+
+      <!-- Input row (CV attach only) -->
+      <div class="input-row">
+        <div class="attach-group" aria-label="Attachments">
+          <button class="attach-btn" id="cv-browse" type="button" title="Attach CV">📎 CV</button>
+        </div>
+
+        <input id="message-input" placeholder="Type or paste job description here… e.g., 'Tailor my CV for: [paste job description]'" />
+        <button id="send-button" type="button">Send</button>
+
+        <!-- Hidden file input (triggered by button) -->
+        <input id="cv-input" type="file" accept=".pdf,.docx,.txt,.md,.json" hidden />
+      </div>
+
+      <!-- Inline attachment line under input -->
+      <div id="cv-inline" class="inline-attachment" hidden>
+        <span>📎 CV attached: </span><span id="cv-inline-name">No file</span>
+        <button id="cv-inline-clear" type="button" class="inline-clear">Remove</button>
+      </div>
+
+      <div class="meta">
+        <span>Tokens est: <strong id="token-count">–</strong></span>
+      </div>
+    </section>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Curriculum Vitae</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&family=Arial:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: white;
+        }
+        
+        .cv-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Header Section */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .header-title {
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .header-contact {
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+        }
+        
+        .header-contact-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .header-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .header-contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .header-contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 35%;
+            background-color: #ecf0f1;
+            padding: 30px 25px;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 5px;
+        }
+        
+        /* Education */
+        .education-entry {
+            margin-bottom: 15px;
+        }
+        
+        .education-degree {
+            font-weight: 700;
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        
+        .education-school {
+            font-size: 13px;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 2px;
+        }
+        
+        .education-date {
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Skills */
+        .skills-category {
+            margin-bottom: 12px;
+        }
+        
+        .skills-category-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .skills-list {
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        /* Languages */
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .language-name {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .language-level {
+            color: #777;
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+        }
+        
+        /* Certifications */
+        .cert-item {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .cert-item:before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: #2c3e50;
+        }
+        
+        /* Main Body */
+        .main-body {
+            width: 65%;
+            padding: 30px 35px;
+        }
+        
+        .body-section {
+            margin-bottom: 35px;
+        }
+        
+        .body-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 5px;
+        }
+        
+        /* Professional Summary */
+        .summary-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+        }
+        
+        /* Experience */
+        .experience-entry {
+            margin-bottom: 25px;
+        }
+        
+        .experience-header {
+            margin-bottom: 10px;
+        }
+        
+        .experience-position {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        
+        .experience-company {
+            font-size: 14px;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 3px;
+        }
+        
+        .experience-date {
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        
+        .experience-description {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .experience-bullets {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .experience-bullets li {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #333;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+        
+        .experience-bullets li:before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: #2c3e50;
+        }
+        
+        /* Publications */
+        .publication-item {
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            padding-left: 20px;
+            text-indent: -20px;
+        }
+        
+        .publication-authors {
+            color: #333;
+        }
+        
+        .publication-title {
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .publication-venue {
+            color: #555;
+        }
+        
+        /* Awards */
+        .award-item {
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        
+        .award-year {
+            font-weight: 700;
+            color: #2c3e50;
+            display: inline-block;
+            width: 50px;
+        }
+        
+        .award-title {
+            color: #333;
+        }
+        
+        .award-org {
+            color: #777;
+            font-style: italic;
+        }
+        
+        /* References */
+        .references-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .reference-item {
+            font-size: 13px;
+        }
+        
+        .reference-name {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        
+        .reference-title {
+            color: #555;
+            margin-bottom: 2px;
+        }
+        
+        .reference-org {
+            color: #555;
+            margin-bottom: 2px;
+        }
+        
+        .reference-contact {
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 10pt;
+            }
+            
+            .cv-wrapper {
+                box-shadow: none;
+            }
+            
+            .header {
+                background-color: #2c3e50 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .sidebar {
+                background-color: #ecf0f1 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .body-section {
+                page-break-inside: avoid;
+            }
+            
+            @page {
+                margin: 1cm;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar, .main-body {
+                width: 100%;
+            }
+            
+            .header-contact-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .references-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-wrapper">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="header-name">[Your Full Name]</h1>
+            <div class="header-title">[Your Professional Title/Position]</div>
+            <div class="header-contact">
+                <div class="header-contact-row">
+                    <div class="header-contact-item">
+                        <span>📧</span>
+                        <span>[email@example.com]</span>
+                    </div>
+                    <div class="header-contact-item">
+                        <span>📞</span>
+                        <span>[+1 234-567-8900]</span>
+                    </div>
+                    <div class="header-contact-item">
+                        <span>📍</span>
+                        <span>[City, State ZIP]</span>
+                    </div>
+                </div>
+                <div class="header-contact-row">
+                    <div class="header-contact-item">
+                        <span>🔗</span>
+                        <a href="#">[linkedin.com/in/yourprofile]</a>
+                    </div>
+                    <div class="header-contact-item">
+                        <span>🌐</span>
+                        <a href="#">[yourwebsite.com]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Education -->
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Education</h2>
+                    <div class="education-entry">
+                        <div class="education-degree">[Degree Type]</div>
+                        <div class="education-school">[University Name]</div>
+                        <div class="education-date">[Start Year - End Year]</div>
+                    </div>
+                    <div class="education-entry">
+                        <div class="education-degree">[Degree Type]</div>
+                        <div class="education-school">[University Name]</div>
+                        <div class="education-date">[Start Year - End Year]</div>
+                    </div>
+                </div>
+                
+                <!-- Skills -->
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Skills</h2>
+                    <div class="skills-category">
+                        <div class="skills-category-name">Technical Skills</div>
+                        <div class="skills-list">[Skill 1], [Skill 2], [Skill 3], [Skill 4]</div>
+                    </div>
+                    <div class="skills-category">
+                        <div class="skills-category-name">Software</div>
+                        <div class="skills-list">[Software 1], [Software 2], [Software 3]</div>
+                    </div>
+                    <div class="skills-category">
+                        <div class="skills-category-name">Methodologies</div>
+                        <div class="skills-list">[Method 1], [Method 2], [Method 3]</div>
+                    </div>
+                </div>
+                
+                <!-- Languages -->
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Languages</h2>
+                    <div class="language-item">
+                        <span class="language-name">[Language 1]</span>
+                        <span class="language-level">[Native/Fluent]</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">[Language 2]</span>
+                        <span class="language-level">[Professional]</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">[Language 3]</span>
+                        <span class="language-level">[Intermediate]</span>
+                    </div>
+                </div>
+                
+                <!-- Certifications -->
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Certifications</h2>
+                    <div class="cert-item">[Certification Name 1] ([Year])</div>
+                    <div class="cert-item">[Certification Name 2] ([Year])</div>
+                    <div class="cert-item">[Certification Name 3] ([Year])</div>
+                </div>
+                
+                <!-- Interests -->
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Interests</h2>
+                    <div class="skills-list">[Interest 1], [Interest 2], [Interest 3], [Interest 4]</div>
+                </div>
+            </div>
+            
+            <!-- Main Body -->
+            <div class="main-body">
+                <!-- Professional Summary -->
+                <div class="body-section">
+                    <h2 class="body-section-title">Professional Summary</h2>
+                    <div class="summary-text">
+                        [Write a comprehensive professional summary that highlights your career objectives, key qualifications, and unique value proposition. This section should provide a clear overview of your professional background, core competencies, and career aspirations. Make it compelling and relevant to your target position.]
+                    </div>
+                </div>
+                
+                <!-- Professional Experience -->
+                <div class="body-section">
+                    <h2 class="body-section-title">Professional Experience</h2>
+                    
+                    <div class="experience-entry">
+                        <div class="experience-header">
+                            <div class="experience-position">[Position Title]</div>
+                            <div class="experience-company">[Company Name] | [Location]</div>
+                            <div class="experience-date">[Start Date] - [End Date]</div>
+                        </div>
+                        <div class="experience-description">
+                            [Brief overview of your role and primary responsibilities in this position]
+                        </div>
+                        <ul class="experience-bullets">
+                            <li>[Key achievement or responsibility with quantifiable results]</li>
+                            <li>[Major project or initiative you led or contributed to]</li>
+                            <li>[Process improvement or innovation you implemented]</li>
+                            <li>[Team collaboration or leadership accomplishment]</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-entry">
+                        <div class="experience-header">
+                            <div class="experience-position">[Position Title]</div>
+                            <div class="experience-company">[Company Name] | [Location]</div>
+                            <div class="experience-date">[Start Date] - [End Date]</div>
+                        </div>
+                        <div class="experience-description">
+                            [Brief overview of your role and primary responsibilities in this position]
+                        </div>
+                        <ul class="experience-bullets">
+                            <li>[Key achievement or responsibility with quantifiable results]</li>
+                            <li>[Major project or initiative you led or contributed to]</li>
+                            <li>[Process improvement or innovation you implemented]</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Awards & Honors -->
+                <div class="body-section">
+                    <h2 class="body-section-title">Awards & Honors</h2>
+                    <div class="award-item">
+                        <span class="award-year">[Year]</span>
+                        <span class="award-title">[Award Name]</span> - 
+                        <span class="award-org">[Awarding Organization]</span>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-year">[Year]</span>
+                        <span class="award-title">[Award Name]</span> - 
+                        <span class="award-org">[Awarding Organization]</span>
+                    </div>
+                </div>
+                
+                <!-- Publications (Optional) -->
+                <div class="body-section">
+                    <h2 class="body-section-title">Publications</h2>
+                    <div class="publication-item">
+                        <span class="publication-authors">[Author Names].</span>
+                        <span class="publication-title">"[Publication Title]"</span>
+                        <span class="publication-venue">[Journal/Conference], [Year].</span>
+                    </div>
+                    <div class="publication-item">
+                        <span class="publication-authors">[Author Names].</span>
+                        <span class="publication-title">"[Publication Title]"</span>
+                        <span class="publication-venue">[Journal/Conference], [Year].</span>
+                    </div>
+                </div>
+                
+                <!-- References -->
+                <div class="body-section">
+                    <h2 class="body-section-title">References</h2>
+                    <div class="references-grid">
+                        <div class="reference-item">
+                            <div class="reference-name">[Reference Name]</div>
+                            <div class="reference-title">[Title/Position]</div>
+                            <div class="reference-org">[Organization]</div>
+                            <div class="reference-contact">
+                                Email: [email@example.com]<br>
+                                Phone: [+1 234-567-8900]
+                            </div>
+                        </div>
+                        <div class="reference-item">
+                            <div class="reference-name">[Reference Name]</div>
+                            <div class="reference-title">[Title/Position]</div>
+                            <div class="reference-org">[Organization]</div>
+                            <div class="reference-contact">
+                                Email: [email@example.com]<br>
+                                Phone: [+1 234-567-8900]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

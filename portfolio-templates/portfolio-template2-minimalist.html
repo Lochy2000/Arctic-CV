@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #2563eb;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+            --border-color: #e5e7eb;
+            --bg-light: #f9fafb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: white;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header Section */
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        
+        .header-name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .contact-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Section Styles */
+        section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Summary Section */
+        .summary {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        
+        .experience-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .experience-company {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .experience-date {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .experience-description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .experience-achievements {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .experience-achievements li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+        
+        .experience-achievements li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background-color: var(--bg-light);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .skill-category-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            background-color: white;
+            color: var(--text-dark);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Education Section */
+        .education-item {
+            margin-bottom: 20px;
+        }
+        
+        .education-degree {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .education-school {
+            font-size: 15px;
+            color: var(--primary-color);
+            margin-bottom: 3px;
+        }
+        
+        .education-date {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .education-details {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-top: 5px;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        
+        .project-tech {
+            font-size: 12px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .project-description {
+            font-size: 13px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .project-link {
+            font-size: 13px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .project-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Certifications */
+        .certifications-list {
+            list-style: none;
+        }
+        
+        .certification-item {
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .certification-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .certification-issuer {
+            color: var(--text-light);
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 11pt;
+            }
+            
+            .container {
+                padding: 0;
+                max-width: 100%;
+            }
+            
+            section {
+                page-break-inside: avoid;
+            }
+            
+            .contact-info {
+                gap: 15px;
+            }
+            
+            @page {
+                margin: 1.5cm;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-name {
+                font-size: 28px;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+            }
+            
+            .experience-date {
+                margin-top: 5px;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1 class="header-name">[Your Full Name]</h1>
+            <div class="header-title">[Your Professional Title]</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>[your.email@example.com]</span>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>[+1 234-567-8900]</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>[City, State/Country]</span>
+                </div>
+                <div class="contact-item">
+                    <span>🔗</span>
+                    <a href="#">[LinkedIn]</a>
+                </div>
+                <div class="contact-item">
+                    <span>💻</span>
+                    <a href="#">[GitHub]</a>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <a href="#">[Portfolio]</a>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <h2 class="section-title">Professional Summary</h2>
+            <div class="summary">
+                [Write a compelling professional summary that highlights your key strengths, years of experience, and what unique value you bring to potential employers. This should be 2-3 sentences that capture your professional identity and career goals.]
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section class="experience-section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-company">[Company Name]</div>
+                        <div class="experience-title">[Job Title]</div>
+                    </div>
+                    <div class="experience-date">[Start Date - End Date]</div>
+                </div>
+                <div class="experience-description">
+                    [Brief overview of your role and primary responsibilities]
+                </div>
+                <ul class="experience-achievements">
+                    <li>[Key achievement or responsibility with measurable impact]</li>
+                    <li>[Another significant contribution or project you led]</li>
+                    <li>[Technology or process improvement you implemented]</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-company">[Company Name]</div>
+                        <div class="experience-title">[Job Title]</div>
+                    </div>
+                    <div class="experience-date">[Start Date - End Date]</div>
+                </div>
+                <div class="experience-description">
+                    [Brief overview of your role and primary responsibilities]
+                </div>
+                <ul class="experience-achievements">
+                    <li>[Key achievement or responsibility with measurable impact]</li>
+                    <li>[Another significant contribution or project you led]</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section class="skills-section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <div class="skill-category-title">Programming Languages</div>
+                    <div class="skill-items">
+                        <span class="skill-tag">[Language 1]</span>
+                        <span class="skill-tag">[Language 2]</span>
+                        <span class="skill-tag">[Language 3]</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Frameworks & Libraries</div>
+                    <div class="skill-items">
+                        <span class="skill-tag">[Framework 1]</span>
+                        <span class="skill-tag">[Framework 2]</span>
+                        <span class="skill-tag">[Framework 3]</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Tools & Technologies</div>
+                    <div class="skill-items">
+                        <span class="skill-tag">[Tool 1]</span>
+                        <span class="skill-tag">[Tool 2]</span>
+                        <span class="skill-tag">[Tool 3]</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Databases</div>
+                    <div class="skill-items">
+                        <span class="skill-tag">[Database 1]</span>
+                        <span class="skill-tag">[Database 2]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section class="projects-section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-name">[Project Name]</div>
+                    <div class="project-tech">[Tech Stack Used]</div>
+                    <div class="project-description">
+                        [Brief description of the project, your role, and the problem it solved]
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">GitHub</a>
+                        <a href="#" class="project-link">Live Demo</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-name">[Project Name]</div>
+                    <div class="project-tech">[Tech Stack Used]</div>
+                    <div class="project-description">
+                        [Brief description of the project, your role, and the problem it solved]
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">GitHub</a>
+                        <a href="#" class="project-link">Live Demo</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-name">[Project Name]</div>
+                    <div class="project-tech">[Tech Stack Used]</div>
+                    <div class="project-description">
+                        [Brief description of the project, your role, and the problem it solved]
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">GitHub</a>
+                        <a href="#" class="project-link">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section class="education-section">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="education-item">
+                <div class="education-degree">[Degree Type] in [Field of Study]</div>
+                <div class="education-school">[University Name]</div>
+                <div class="education-date">[Start Year - End Year]</div>
+                <div class="education-details">[GPA, Honors, Relevant Coursework, etc.]</div>
+            </div>
+            
+            <div class="education-item">
+                <div class="education-degree">[Degree Type] in [Field of Study]</div>
+                <div class="education-school">[University Name]</div>
+                <div class="education-date">[Start Year - End Year]</div>
+            </div>
+        </section>
+        
+        <!-- Certifications Section -->
+        <section class="certifications-section">
+            <h2 class="section-title">Certifications</h2>
+            <ul class="certifications-list">
+                <li class="certification-item">
+                    <span class="certification-name">[Certification Name]</span>
+                    <span class="certification-issuer">[Issuing Organization, Year]</span>
+                </li>
+                <li class="certification-item">
+                    <span class="certification-name">[Certification Name]</span>
+                    <span class="certification-issuer">[Issuing Organization, Year]</span>
+                </li>
+                <li class="certification-item">
+                    <span class="certification-name">[Certification Name]</span>
+                    <span class="certification-issuer">[Issuing Organization, Year]</span>
+                </li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Professional CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            line-height: 1.6;
+            font-size: 10pt;
+        }
+        
+        .cv-container {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm 18mm;
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3b82f6;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: #1d4ed8;
+        }
+        
+        .name {
+            font-size: 24pt;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #111827;
+            letter-spacing: -0.5px;
+        }
+        
+        .contact-info {
+            font-size: 10pt;
+            margin-top: 8px;
+            color: #6b7280;
+        }
+        
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Section Headers */
+        .section {
+            margin-bottom: 18px;
+        }
+        
+        .section-title {
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            margin-top: 12px;
+            color: #1f2937;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #3b82f6;
+        }
+        
+        /* Content */
+        .content {
+            font-size: 10pt;
+            text-align: justify;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+        
+        /* Experience & Education Items */
+        .item {
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-title {
+            font-size: 11pt;
+            color: #1f2937;
+        }
+        
+        .item-date {
+            font-size: 10pt;
+            font-weight: 500;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+        
+        .item-subtitle {
+            font-size: 10pt;
+            color: #3b82f6;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .item-description {
+            font-size: 10pt;
+            margin-left: 0;
+            color: #4b5563;
+        }
+        
+        /* Bullet Points */
+        ul {
+            margin-left: 0;
+            margin-top: 8px;
+            list-style: none;
+        }
+        
+        li {
+            font-size: 9pt;
+            margin-bottom: 3px;
+            padding-left: 15px;
+            position: relative;
+            line-height: 1.4;
+            color: #4b5563;
+        }
+        
+        li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            font-size: 9pt;
+            line-height: 1.5;
+        }
+        
+        .skill-category {
+            margin-bottom: 10px;
+        }
+        
+        .skill-label {
+            font-weight: 600;
+            display: inline-block;
+            color: #1f2937;
+            margin-bottom: 3px;
+            width: 100%;
+        }
+        
+        .skill-items {
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        
+        /* Two Column Layout for bottom sections */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 15px;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        /* Projects */
+        .project-item {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8fafc;
+            border-radius: 6px;
+            border-left: 3px solid #3b82f6;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .project-name {
+            font-weight: 600;
+            font-size: 9pt;
+            color: #1f2937;
+            margin-bottom: 2px;
+        }
+        
+        .project-tech {
+            font-size: 8pt;
+            color: #6b7280;
+            font-style: italic;
+            margin-bottom: 2px;
+        }
+        
+        .project-desc {
+            font-size: 8pt;
+            color: #4b5563;
+            line-height: 1.3;
+        }
+        
+        /* Certifications List */
+        .cert-list {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .cert-list li {
+            padding-left: 15px;
+            margin-bottom: 5px;
+            position: relative;
+        }
+        
+        .cert-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        /* References */
+        .reference {
+            font-size: 10pt;
+            margin-bottom: 10px;
+        }
+        
+        .reference-name {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        /* Additional Information Sections */
+        .info-section h4 {
+            font-size: 11pt;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-section p {
+            font-size: 10pt;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        
+        .info-list {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .info-list li {
+            font-size: 10pt;
+            color: #4b5563;
+            padding-left: 12px;
+            position: relative;
+            margin-bottom: 3px;
+        }
+        
+        .info-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #6b7280;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                margin: 0;
+            }
+            
+            .cv-container {
+                width: 100%;
+                padding: 15mm 20mm;
+            }
+            
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            
+            .item {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* Screen View */
+        @media screen {
+            body {
+                background: #f3f4f6;
+                padding: 20px;
+            }
+            
+            .cv-container {
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="name">[YOUR FULL NAME]</div>
+            <div class="contact-info">
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <span>📧</span> [your.email@example.com]
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span> [+1-234-567-8900]
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span> [City, State ZIP]
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <span>💼</span> [linkedin.com/in/yourprofile]
+                    </div>
+                    <div class="contact-item">
+                        <span>🌐</span> [yourportfolio.com]
+                    </div>
+                    <div class="contact-item">
+                        <span>💻</span> [github.com/yourusername]
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Objective/Summary -->
+        <div class="section">
+            <div class="section-title">Professional Summary</div>
+            <div class="content">
+                [Write a compelling professional summary that highlights your key achievements, core competencies, and career objectives. This should be a concise 2-3 sentence overview that captures your unique value proposition and demonstrates what you can bring to a potential employer.]
+            </div>
+        </div>
+        
+        <!-- Work Experience -->
+        <div class="section">
+            <div class="section-title">Professional Experience</div>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">[Senior Position Title]</span>
+                    <span class="item-date">[Start Date - End Date]</span>
+                </div>
+                <div class="item-subtitle">[Company Name, Location]</div>
+                <ul>
+                    <li>[Key achievement demonstrating leadership and quantifiable impact on business results]</li>
+                    <li>[Major project or initiative you led that showcases relevant skills and expertise]</li>
+                    <li>[Process improvement or innovation that resulted in measurable organizational benefits]</li>
+                </ul>
+            </div>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">[Position Title]</span>
+                    <span class="item-date">[Start Date - End Date]</span>
+                </div>
+                <div class="item-subtitle">[Company Name, Location]</div>
+                <ul>
+                    <li>[Significant accomplishment that demonstrates technical competence and problem-solving ability]</li>
+                    <li>[Collaborative achievement showing teamwork and communication skills]</li>
+                    <li>[Professional development milestone or skill acquisition relevant to target role]</li>
+                </ul>
+            </div>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">[Position Title]</span>
+                    <span class="item-date">[Start Date - End Date]</span>
+                </div>
+                <div class="item-subtitle">[Company Name, Location]</div>
+                <ul>
+                    <li>[Core responsibility and how you excelled in delivering results]</li>
+                    <li>[Foundation-building experience that prepared you for advanced roles]</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Education -->
+        <div class="section">
+            <div class="section-title">Education</div>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">[Degree Type] in [Field of Study]</span>
+                    <span class="item-date">[Graduation Year]</span>
+                </div>
+                <div class="item-subtitle">[University Name, Location]</div>
+                <div class="item-description">
+                    [Relevant details: GPA if 3.5+, Honors, Dean's List, Relevant Coursework, Thesis Topic]
+                </div>
+            </div>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">[Additional Degree/Certificate]</span>
+                    <span class="item-date">[Year]</span>
+                </div>
+                <div class="item-subtitle">[Institution Name, Location]</div>
+            </div>
+        </div>
+        
+        <!-- Skills -->
+        <div class="section">
+            <div class="section-title">Core Competencies</div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <div class="skill-label">Technical Skills:</div>
+                    <div class="skill-items">[Programming Languages, Frameworks, Databases, Cloud Platforms]</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label">Tools & Technologies:</div>
+                    <div class="skill-items">[Development Tools, Project Management, Collaboration Software]</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label">Industry Knowledge:</div>
+                    <div class="skill-items">[Domain Expertise, Methodologies, Best Practices]</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label">Leadership & Soft Skills:</div>
+                    <div class="skill-items">[Team Leadership, Communication, Strategic Planning]</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Two Column Section -->
+        <div class="two-column">
+            <!-- Left Column -->
+            <div class="column">
+                <!-- Key Projects -->
+                <div class="section">
+                    <div class="section-title">Notable Projects</div>
+                    <div class="project-item">
+                        <div class="project-name">[Project Name]</div>
+                        <div class="project-tech">Technologies: [Tech Stack Used]</div>
+                        <div class="project-desc">[Brief description of project scope, your role, and business impact]</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">[Project Name]</div>
+                        <div class="project-tech">Technologies: [Tech Stack Used]</div>
+                        <div class="project-desc">[Brief description of project scope, your role, and business impact]</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">[Project Name]</div>
+                        <div class="project-tech">Technologies: [Tech Stack Used]</div>
+                        <div class="project-desc">[Brief description of project scope, your role, and business impact]</div>
+                    </div>
+                </div>
+                
+                <!-- Certifications -->
+                <div class="section">
+                    <div class="section-title">Certifications</div>
+                    <ul class="cert-list">
+                        <li>[Professional Certification Name] - [Issuing Organization]</li>
+                        <li>[Technical Certification] - [Provider, Year]</li>
+                        <li>[Industry Certification] - [Authority]</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="column">
+                <!-- Languages -->
+                <div class="section">
+                    <div class="section-title">Languages</div>
+                    <div style="font-size: 10pt;">
+                        <strong>[English]</strong> - Native/Fluent<br>
+                        <strong>[Spanish]</strong> - Professional Working Proficiency<br>
+                        <strong>[French]</strong> - Basic Conversational
+                    </div>
+                </div>
+                
+                <!-- Professional Memberships -->
+                <div class="section">
+                    <div class="section-title">Professional Affiliations</div>
+                    <ul class="info-list">
+                        <li>[Professional Organization Name]</li>
+                        <li>[Industry Association]</li>
+                        <li>[Technical Society Membership]</li>
+                    </ul>
+                </div>
+                
+                <!-- Awards & Recognition -->
+                <div class="section">
+                    <div class="section-title">Awards & Recognition</div>
+                    <ul class="info-list">
+                        <li>[Award Name] - [Year]</li>
+                        <li>[Recognition/Honor] - [Year]</li>
+                        <li>[Achievement/Distinction] - [Year]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- References -->
+        <div class="section">
+            <div class="section-title">References</div>
+            <div class="content">
+                Available upon request
+            </div>
+        </div>
+    </div>
+</body>
+</html>

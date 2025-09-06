@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Executive CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #374151;
+            line-height: 1.6;
+            font-size: 10pt;
+        }
+        
+        .cv-container {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 18mm 15mm;
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            border-bottom: 3px solid #1f2937;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: #3b82f6;
+        }
+        
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28pt;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        
+        .title {
+            font-size: 12pt;
+            color: #4b5563;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .contact-bar {
+            display: flex;
+            gap: 25px;
+            font-size: 10pt;
+            color: #6b7280;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 0;
+        }
+        
+        /* Main Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        
+        .left-main {
+            padding-right: 12px;
+        }
+        
+        .right-sidebar {
+            padding-left: 12px;
+            border-left: 1px solid #e0e0e0;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 12pt;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #3b82f6;
+        }
+        
+        /* Executive Summary */
+        .summary {
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #4b5563;
+            text-align: justify;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+        
+        /* Professional Experience */
+        .experience-item {
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        
+        .exp-header {
+            margin-bottom: 5px;
+        }
+        
+        .exp-position {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .exp-company {
+            font-size: 11pt;
+            color: #3b82f6;
+            display: inline-block;
+            margin-right: 12px;
+            font-weight: 500;
+        }
+        
+        .exp-date {
+            font-size: 9pt;
+            color: #7f8c8d;
+            display: inline-block;
+        }
+        
+        .exp-achievements {
+            list-style: none;
+            margin-top: 5px;
+        }
+        
+        .exp-achievements li {
+            font-size: 9pt;
+            color: #4b5563;
+            padding-left: 15px;
+            position: relative;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+        
+        .exp-achievements li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+        
+        /* Key Accomplishments */
+        .accomplishment-item {
+            background: #f8fafc;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border-left: 4px solid #3b82f6;
+            font-size: 9pt;
+            color: #4b5563;
+            border-radius: 4px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* Sidebar Sections */
+        .sidebar-section {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 10pt;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            border-bottom: 2px solid #3b82f6;
+        }
+        
+        /* Education */
+        .education-item {
+            margin-bottom: 8px;
+            font-size: 9pt;
+        }
+        
+        .edu-degree {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .edu-school {
+            color: #3498db;
+            font-size: 8.5pt;
+        }
+        
+        .edu-year {
+            color: #7f8c8d;
+            font-size: 8pt;
+        }
+        
+        /* Core Competencies */
+        .competencies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .competency-tag {
+            background: #f1f5f9;
+            color: #1f2937;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 9pt;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Leadership Style */
+        .leadership-traits {
+            font-size: 9pt;
+            color: #34495e;
+            line-height: 1.5;
+        }
+        
+        .trait {
+            margin-bottom: 3px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .trait:before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-size: 8pt;
+        }
+        
+        /* Board Positions */
+        .board-item {
+            font-size: 9pt;
+            margin-bottom: 5px;
+        }
+        
+        .board-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .board-org {
+            color: #5d6d7e;
+            font-size: 8.5pt;
+        }
+        
+        /* Awards */
+        .award-item {
+            font-size: 9pt;
+            color: #34495e;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .award-item:before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+        }
+        
+        /* Publications */
+        .publication {
+            font-size: 8.5pt;
+            color: #34495e;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+        
+        /* Languages */
+        .language-list {
+            font-size: 9pt;
+            color: #34495e;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                margin: 0;
+            }
+            
+            .cv-container {
+                width: 100%;
+                height: 100vh;
+                padding: 15mm;
+            }
+            
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+        
+        /* Screen View */
+        @media screen {
+            body {
+                background: #ecf0f1;
+                padding: 20px;
+            }
+            
+            .cv-container {
+                box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="name">[Your Full Name]</h1>
+            <div class="title">[Chief Executive Officer / Senior Executive]</div>
+            <div class="contact-bar">
+                <span class="contact-item">📧 [executive@example.com]</span>
+                <span class="contact-item">📱 [+1-234-567-8900]</span>
+                <span class="contact-item">📍 [New York, NY]</span>
+                <span class="contact-item">💼 [linkedin.com/in/executive]</span>
+            </div>
+        </header>
+        
+        <!-- Main Content Grid -->
+        <div class="main-content">
+            <!-- Left Main Content -->
+            <div class="left-main">
+                <!-- Executive Summary -->
+                <section class="section">
+                    <h2 class="section-title">Executive Summary</h2>
+                    <p class="summary">
+                        [Accomplished executive with 15+ years driving organizational transformation and sustainable growth. Proven track record of leading Fortune 500 companies through digital transformation, M&A integration, and market expansion. Expert in building high-performance teams and creating shareholder value through strategic innovation and operational excellence.]
+                    </p>
+                </section>
+                
+                <!-- Professional Experience -->
+                <section class="section">
+                    <h2 class="section-title">Professional Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="exp-header">
+                            <div class="exp-position">[Chief Executive Officer]</div>
+                            <div>
+                                <span class="exp-company">[Fortune 500 Company]</span>
+                                <span class="exp-date">[2019 - Present]</span>
+                            </div>
+                        </div>
+                        <ul class="exp-achievements">
+                            <li>[Led company through digital transformation, increasing revenue by 45% to $2.3B]</li>
+                            <li>[Orchestrated strategic acquisition of 3 companies, expanding market share by 30%]</li>
+                            <li>[Implemented ESG initiatives, achieving carbon neutrality 2 years ahead of schedule]</li>
+                            <li>[Increased shareholder value by 120% over 3-year period]</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="exp-header">
+                            <div class="exp-position">[President & COO]</div>
+                            <div>
+                                <span class="exp-company">[Global Corporation]</span>
+                                <span class="exp-date">[2015 - 2019]</span>
+                            </div>
+                        </div>
+                        <ul class="exp-achievements">
+                            <li>[Streamlined operations across 40 countries, reducing costs by $150M annually]</li>
+                            <li>[Launched 5 new product lines, generating $500M in new revenue streams]</li>
+                            <li>[Built and led executive team of 12 C-suite leaders]</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="exp-header">
+                            <div class="exp-position">[Executive Vice President]</div>
+                            <div>
+                                <span class="exp-company">[Industry Leader Inc.]</span>
+                                <span class="exp-date">[2010 - 2015]</span>
+                            </div>
+                        </div>
+                        <ul class="exp-achievements">
+                            <li>[Managed P&L for $800M business unit with 2,000+ employees]</li>
+                            <li>[Pioneered entry into Asian markets, establishing operations in 8 countries]</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Key Accomplishments -->
+                <section class="section">
+                    <h2 class="section-title">Key Accomplishments</h2>
+                    <div class="accomplishment-item">
+                        <strong>Turnaround Leadership:</strong> [Transformed underperforming division from $50M loss to $120M profit in 18 months]
+                    </div>
+                    <div class="accomplishment-item">
+                        <strong>Innovation Champion:</strong> [Established innovation lab resulting in 15 patents and $300M in new products]
+                    </div>
+                    <div class="accomplishment-item">
+                        <strong>Cultural Transformation:</strong> [Improved employee engagement from 45% to 87%, reducing turnover by 60%]
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <!-- Education -->
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Education</h3>
+                    <div class="education-item">
+                        <div class="edu-degree">[MBA, Finance]</div>
+                        <div class="edu-school">[Harvard Business School]</div>
+                        <div class="edu-year">[1998]</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="edu-degree">[BS, Engineering]</div>
+                        <div class="edu-school">[MIT]</div>
+                        <div class="edu-year">[1994]</div>
+                    </div>
+                </section>
+                
+                <!-- Core Competencies -->
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Core Competencies</h3>
+                    <div class="competencies">
+                        <span class="competency-tag">[Strategic Planning]</span>
+                        <span class="competency-tag">[M&A]</span>
+                        <span class="competency-tag">[Digital Transformation]</span>
+                        <span class="competency-tag">[P&L Management]</span>
+                        <span class="competency-tag">[Board Relations]</span>
+                        <span class="competency-tag">[Change Management]</span>
+                        <span class="competency-tag">[Global Operations]</span>
+                        <span class="competency-tag">[Innovation]</span>
+                    </div>
+                </section>
+                
+                <!-- Board Positions -->
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Board Positions</h3>
+                    <div class="board-item">
+                        <div class="board-title">[Board Director]</div>
+                        <div class="board-org">[Tech Company] • [2020-Present]</div>
+                    </div>
+                    <div class="board-item">
+                        <div class="board-title">[Advisory Board]</div>
+                        <div class="board-org">[Non-Profit Org] • [2018-Present]</div>
+                    </div>
+                </section>
+                
+                <!-- Awards & Recognition -->
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Awards</h3>
+                    <div class="award-item">[CEO of the Year 2022]</div>
+                    <div class="award-item">[Industry Leader Award 2021]</div>
+                    <div class="award-item">[Top 40 Under 40 Executive]</div>
+                </section>
+                
+                <!-- Publications -->
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Publications</h3>
+                    <div class="publication">"[Digital Leadership in the 21st Century]" - HBR, 2023</div>
+                    <div class="publication">"[The Future of Work]" - Forbes, 2022</div>
+                </section>
+                
+                <!-- Languages -->
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Languages</h3>
+                    <div class="language-list">
+                        [English (Native)]<br>
+                        [Spanish (Fluent)]<br>
+                        [Mandarin (Business)]
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
